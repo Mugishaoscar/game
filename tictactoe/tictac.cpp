@@ -100,7 +100,7 @@ void playGame() {
         player='O';
     }
     while (moves < 9 && winner == ' ') {
-        system("cls");
+         system("cls");
         displayBoard(board);
 
         if (player == 'X') {

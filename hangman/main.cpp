@@ -9,7 +9,7 @@ char choice;
         cin >> choice;
         choice = toupper(choice);
     } while (choice == 'Y');
-
+   
     cout << "Thanks for playing Hangman!" << endl;
 return 0;
 }
