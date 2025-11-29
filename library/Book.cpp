@@ -1,4 +1,6 @@
 #include "Book.h"
+#include "Transaction.h"
+
 #include <algorithm>
 
 Book::Book(string i, string t, string a, int c, Genre g)

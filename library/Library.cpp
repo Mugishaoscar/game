@@ -1,7 +1,8 @@
 #include "Library.h"
+#include "Patron.h"
+#include "Transaction.h"
 #include <iostream>
 using namespace std;
-
 void Library::addBook(Book b) {
     books.push_back(b);
     cout << "Book added successfully.\n";
@@ -54,4 +55,23 @@ vector<string> Library::patronsWithFees() {
     for (auto& p : patrons)
         if (p.owesFees()) result.push_back(p.getName());
     return result;
+}
+void Library::displayTransactions() const {
+    if (transactions.empty()) {
+        cout << "No transactions recorded.\n";
+        return;
+    }
+
+    cout << "\nTransaction History\n";
+
+    for (const auto& t : transactions) {
+        cout << "Activity: " << t.getActivity() << "\n";
+        cout << "Date: " << t.getDate() << "\n";
+        cout << "Book: " << t.getBook().getTitle()
+             << " (ISBN: " << t.getBook().getISBN() << ")\n";
+        cout << "Patron: " << t.getPatron().getName()
+             << " (Card: " << t.getPatron().getCardNumber() << ")\n";
+        cout << "\n";
+
+    }
 }
